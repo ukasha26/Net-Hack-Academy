@@ -1,0 +1,6 @@
+{
+  "name": "NetHack Academy",
+  "description": "Visual-first virtual cyber range teaching networking and ethical hacking fundamentals from zero to defender through interactive animations and simulated labs in Roman Urdu and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

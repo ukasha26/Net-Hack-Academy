@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cyber-bg: #0A0F1F;
+  --color-cyber-surface: #11182E;
+  --color-cyber-elevated: #17213D;
+  --color-cyber-cyan: #00E5FF;
+  --color-cyber-green: #39FF14;
+  --color-cyber-purple: #8B5CF6;
+  --color-cyber-red: #FF4D6A;
+  --color-cyber-amber: #F59E0B;
+}
+
+@layer base {
+  html {
+    background-color: #0A0F1F;
+    color: #E2E8F0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle architectural cyber-grid backdrop */
+.bg-cyber-grid {
+  background-color: #0A0F1F;
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* React Flow dark overrides */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+
+.react-flow__controls button {
+  background-color: #11182E !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #E2E8F0 !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: #17213D !important;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  transition-duration: 0.15s !important;
+}
+
+/* Print styles for Certificate of Completion */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-cert {
+    box-shadow: none !important;
+    border: 2px solid #0F172A !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+}
